@@ -1,7 +1,7 @@
 name: unpack-site
 on:
   push:
-    paths: ['candyrare-site.zip']
+    paths: ['candyrare-part-a.zip', 'candyrare-part-b1.zip', 'candyrare-part-b2.zip']
 permissions:
   contents: write
 jobs:
@@ -10,10 +10,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          unzip -o candyrare-site.zip
+          for z in candyrare-part-a.zip candyrare-part-b1.zip candyrare-part-b2.zip; do if [ -f "$z" ]; then unzip -o "$z"; fi; done
           cp -r dist/. .
           rm -f item-kitkat-*.html photos/kitkat-*.jpg
-          rm -rf dist candyrare-site.zip .github/workflows/unpack.yml
+          rm -rf dist candyrare-part-a.zip candyrare-part-b1.zip candyrare-part-b2.zip
           git config user.name "yumrare"
           git config user.email "yumrare@users.noreply.github.com"
           git add -A
