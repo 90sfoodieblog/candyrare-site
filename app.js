@@ -282,7 +282,8 @@
       var strong = document.createElement('strong');
       strong.textContent = it.name;
       var span = document.createElement('span');
-      span.textContent = '$' + Number(it.price).toFixed(2) + ' \u00B7 ' + it.maker + ' \u00B7 ' + it.aisleLabel + ' \u00B7 ' + it.origin + ' \u00B7 ' + it.tierLabel;
+      var mp = [it.maker, it.aisleLabel, it.origin, it.tierLabel].filter(function(v, ix, arr){ return v && v !== arr[ix-1]; });
+      span.textContent = '$' + Number(it.price).toFixed(2) + ' \u00B7 ' + mp.join(' \u00B7 ');
       txt.appendChild(strong);
       txt.appendChild(span);
       a.appendChild(img);
